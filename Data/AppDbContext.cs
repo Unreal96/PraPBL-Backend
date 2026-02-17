@@ -16,6 +16,23 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
+        // Configure auto-increment IDs for PostgreSQL
+        modelBuilder.Entity<User>()
+            .Property(u => u.Id)
+            .ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<Room>()
+            .Property(r => r.Id)
+            .ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<Booking>()
+            .Property(b => b.Id)
+            .ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<BookingStatusHistory>()
+            .Property(h => h.Id)
+            .ValueGeneratedOnAdd();
+
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
             .IsUnique();

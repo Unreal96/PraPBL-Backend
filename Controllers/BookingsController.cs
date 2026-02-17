@@ -99,7 +99,7 @@ public class BookingsController : ControllerBase
     }
 
     [HttpPost("search")]
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     public async Task<IActionResult> SearchBookings([FromBody] BookingFilterDto filter)
     {
         var bookings = await _bookingService.SearchAndFilterBookings(filter);
